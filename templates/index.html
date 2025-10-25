@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Drowsiness Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#ffffff" fill-opacity="0.08"/><path d="M6 12c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#fff" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <div style="font-weight:700">Drowsiness Detector</div>
+      </div>
+      <div class="small">Real-time CNN-LSTM • Kaggle-ready</div>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <div class="title">Live Camera</div>
+        <div class="subtitle">Allow camera and open the app page. The detector shows a confidence bar and label in real-time.</div>
+        <div class="video-wrap">
+          <img id="video" src="{{ url_for('video_feed') }}" alt="Live feed" />
+          <div class="status-pill">Status: <span id="status-text">Warming up...</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:320px">
+        <div class="title">Instructions</div>
+        <div class="subtitle">Steps to run</div>
+        <ol class="small">
+          <li>Install requirements: <code>pip install -r requirements.txt</code></li>
+          <li>Place Kaggle token: <code>~/.kaggle/kaggle.json</code></li>
+          <li>Train: <code>python3 train_model.py --use_kaggle</code></li>
+          <li>Start app: <code>python3 app.py</code></li>
+        </ol>
+        <div style="margin-top:12px" class="small">Model file must be at <code>model/my_model.h5</code>.</div>
+      </div>
+    </div>
+
+    <div class="footer">Built for cross-platform use • Ready for deployment</div>
+  </body>
+</html>
